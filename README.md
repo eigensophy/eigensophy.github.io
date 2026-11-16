@@ -1,6 +1,14 @@
 # 精神と時の部屋
 
-李哲的博客，基于 Jekyll + [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/) 主题，推送到 `main` 后由 GitHub Actions 自动部署到 GitHub Pages。
+李哲的博客 Eigensophy，网址 https://eigensophy.github.io 。基于 Jekyll，用自写的书卷风版式，字体为霞鹜文楷，推送到 `main` 后由 GitHub Actions 自动部署。
+
+## 文件结构
+
+- `_posts/`：文章
+- `_pages/`：关于、全部文章、标签页
+- `index.html`：首页（介绍文字和三个栏目在这里改）
+- `_layouts/`：页面骨架；`assets/css/main.css`：全部样式，配色变量在文件开头
+- `_data/navigation.yml`：顶部导航
 
 ## 写一篇新文章
 
@@ -20,7 +28,7 @@ $$
 $$
 ```
 
-其余设置（布局、阅读时间、日期等）已在 `_config.yml` 的 `defaults` 里统一配置，不用每篇都写。
+其余设置已在 `_config.yml` 的 `defaults` 里统一配置，不用每篇都写。正文里的 `*强调*` 会显示为朱红色。
 
 图片放在 `assets/images/`，文中用 `![说明](/assets/images/xxx.png)` 引用。文件名不要带空格。
 

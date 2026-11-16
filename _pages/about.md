@@ -1,6 +1,7 @@
 ---
 title: "关于我"
 permalink: /about/
+avatar: /assets/images/me.jpg
 ---
 
 你好，我是 **李哲（Zhe Li）**。

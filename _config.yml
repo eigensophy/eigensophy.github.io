@@ -1,72 +1,35 @@
 # ————————————————————
 # 站点基础信息
 # ————————————————————
-locale: "zh-CN"
-logo: "/assets/images/hyperbolic-time-chamber.png"
+lang: zh-CN
 title: "精神と時の部屋"
-subtitle: "Welcome to Zhe Li's Hyperbolic Time Chamber"
-description: "Eigensophy —— Zhe Li 的个人博客：物理、数学与代码"
-# 网站地址：组织 eigensophy 下的仓库 eigensophy.github.io，baseurl 留空
+subtitle: "Eigensophy · 自己的哲理"
+description: "Zhe Li 的个人博客：物理、数学与代码"
 url: "https://eigensophy.github.io"
 baseurl: ""
-repository: "eigensophy/eigensophy.github.io"
+timezone: Asia/Shanghai
+
+author:
+  name: "Zhe Li"
+  github: "ZheLi2001"
 
 # ————————————————————
-# 主题与渲染设置
+# 渲染
 # ————————————————————
-theme: minimal-mistakes-jekyll
-minimal_mistakes_skin: "neon"  # 可选: default, air, aqua, contrast, dark, dirt, neon, mint, plum, sunrise
-
 markdown: kramdown
 kramdown:
   input: GFM
   math_engine: mathjax
   syntax_highlighter: rouge
   hard_wrap: false
+  footnote_backlink: "↩"
 
-# 关掉主题自带 Sass 的大量过时警告，构建日志更干净
-sass:
-  quiet_deps: true
-  silence_deprecations: [import, global-builtin, color-functions]
+permalink: /:year/:month/:day/:title.html
 
-search: true          # 右上角站内搜索
-timezone: Asia/Shanghai
-
-# ————————————————————
-# 作者信息（左侧作者卡片）
-# ————————————————————
-author:
-  name: "Zhe Li"
-  avatar: "/assets/images/me.jpg"
-  bio: "Physics · Math · Code"
-  links:
-    - label: "GitHub"
-      icon: "fab fa-fw fa-github"
-      url: "https://github.com/ZheLi2001"
-
-footer:
-  links:
-    - label: "GitHub"
-      icon: "fab fa-fw fa-github"
-      url: "https://github.com/ZheLi2001"
-
-# 顶部导航栏在 _data/navigation.yml 里设置
-
-# ————————————————————
-# 首页与列表设置
-# ————————————————————
-paginate: 6
-paginate_path: "/page:num/"
-
-# ————————————————————
-# 插件
-# ————————————————————
 plugins:
-  - jekyll-paginate
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
-  - jekyll-include-cache
 
 include:
   - _pages
@@ -77,29 +40,16 @@ exclude:
   - Gemfile.lock
   - README.md
 
-# 标签页 /tags/ 依赖下面两项
-tag_archive:
-  type: liquid
-  path: /tags/
-
 # ————————————————————
-# 文章默认设置：新文章只需写 title / tags，其余自动套用
+# 默认设置：新文章只需写 title / tags
 # ————————————————————
 defaults:
   - scope:
       path: ""
       type: posts
     values:
-      layout: single
-      author_profile: true
-      read_time: true
-      show_date: true
-      share: true
-      related: true
-      toc: false
+      layout: post
   - scope:
       path: "_pages"
-      type: pages
     values:
-      layout: single
-      author_profile: true
+      layout: page

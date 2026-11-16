@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<section class="intro">
+  {{ content }}
+</section>
+
+{% if page.topics %}
+<section class="topics">
+  {% for t in page.topics %}
+  <a class="topic" href="{{ t.url | relative_url }}">
+    <span class="topic-title">{{ t.title }}</span>
+    <span class="topic-desc">{{ t.desc }}</span>
+  </a>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section>
+  <h2 class="section-title">近期文章</h2>
+  <ul class="post-list">
+    {% for post in site.posts limit: 10 %}
+      {% include post-item.html post=post %}
+    {% endfor %}
+  </ul>
+  <p class="more"><a href="{{ '/posts/' | relative_url }}">全部文章 →</a></p>
+</section>

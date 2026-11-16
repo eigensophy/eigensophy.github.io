@@ -1,0 +1,8 @@
+<li class="post-item">
+  <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%Y-%m-%d" }}</time>
+  <div>
+    <a class="post-link" href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a>
+    {% assign ex = include.post.excerpt | strip_html | strip_newlines | strip %}
+    {% if ex != "" %}<p class="post-excerpt">{{ ex | truncate: 80 }}</p>{% endif %}
+  </div>
+</li>
