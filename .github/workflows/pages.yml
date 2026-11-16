@@ -23,10 +23,14 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
-          bundler-cache: true
+          bundler-cache: true   # 这一步已经会 bundle install
 
-      - run: bundle install --without development
-      - run: bundle exec jekyll build -d _site
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - run: bundle exec jekyll build -d _site --baseurl "${{ steps.pages.outputs.base_path }}"
+        env:
+          JEKYLL_ENV: production
 
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -35,6 +39,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4

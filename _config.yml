@@ -1,18 +1,21 @@
 # ————————————————————
 # 站点基础信息
 # ————————————————————
-logo: "/assets/images/Hyperbolic Time Chamber.png"
+locale: "zh-CN"
+logo: "/assets/images/hyperbolic-time-chamber.png"
 title: "精神と時の部屋"
 subtitle: "Welcome to Zhe Li's Hyperbolic Time Chamber"
-description: "A personal site powered by Minimal Mistakes"
-url: "https://physics-zheli.github.io"
-baseurl: ""   # 注意：若部署在子路径，需写 /子路径名
+description: "Eigensophy —— Zhe Li 的个人博客：物理、数学与代码"
+# 网站地址：组织 eigensophy 下的仓库 eigensophy.github.io，baseurl 留空
+url: "https://eigensophy.github.io"
+baseurl: ""
+repository: "eigensophy/eigensophy.github.io"
 
 # ————————————————————
 # 主题与渲染设置
 # ————————————————————
 theme: minimal-mistakes-jekyll
-minimal_mistakes_skin: "neon"  # 可选: air, aqua, contrast, dark, dirt, neon, mint, plum, sunrise
+minimal_mistakes_skin: "neon"  # 可选: default, air, aqua, contrast, dark, dirt, neon, mint, plum, sunrise
 
 markdown: kramdown
 kramdown:
@@ -21,65 +24,67 @@ kramdown:
   syntax_highlighter: rouge
   hard_wrap: false
 
+# 关掉主题自带 Sass 的大量过时警告，构建日志更干净
+sass:
+  quiet_deps: true
+  silence_deprecations: [import, global-builtin, color-functions]
+
+search: true          # 右上角站内搜索
+timezone: Asia/Shanghai
+
 # ————————————————————
-# 作者信息
+# 作者信息（左侧作者卡片）
 # ————————————————————
 author:
   name: "Zhe Li"
   avatar: "/assets/images/me.jpg"
-  bio: "Physics Master Student · Exploring math, physics, and code"
-  location: "Hangzhou, China"
-  links:
-    - label: "GitHub"
-      icon: "fab fa-github"
-      url: "https://github.com/Physics-ZheLi"
-
-# ————————————————————
-# 社交媒体
-# ————————————————————
-social:
+  bio: "Physics · Math · Code"
   links:
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
-      url: "https://github.com/Physics-ZheLi"
+      url: "https://github.com/ZheLi2001"
 
-# ————————————————————
-# 导航菜单（顶部栏）
-# ————————————————————
-# 这里的 main 导航替代默认的 Quick-Start Guide
-nav:
-  - title: "Home"
-    url: /
-  - title: "About"
-    url: /about/
-  - title: "Posts"
-    url: /posts/
-  - title: "Tags"
-    url: /tags/
+footer:
+  links:
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/ZheLi2001"
+
+# 顶部导航栏在 _data/navigation.yml 里设置
 
 # ————————————————————
 # 首页与列表设置
 # ————————————————————
 paginate: 6
 paginate_path: "/page:num/"
-show_excerpts: true
 
 # ————————————————————
-# 插件（GitHub Pages 官方支持的插件）
+# 插件
 # ————————————————————
 plugins:
   - jekyll-paginate
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-include-cache
 
-# ————————————————————
-# 其他可选配置
-# ————————————————————
-# 首页布局、分页、SEO
 include:
   - _pages
 
-# 启用数学公式支持（由 _includes/head/custom.html 提供 MathJax v4）
+exclude:
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+
+# 标签页 /tags/ 依赖下面两项
+tag_archive:
+  type: liquid
+  path: /tags/
+
+# ————————————————————
+# 文章默认设置：新文章只需写 title / tags，其余自动套用
+# ————————————————————
 defaults:
   - scope:
       path: ""
@@ -88,5 +93,13 @@ defaults:
       layout: single
       author_profile: true
       read_time: true
+      show_date: true
       share: true
       related: true
+      toc: false
+  - scope:
+      path: "_pages"
+      type: pages
+    values:
+      layout: single
+      author_profile: true
