@@ -212,6 +212,7 @@ mjx-container { font-size: 105% !important; }
 }
 .site-footer a { color: var(--muted); }
 .site-footer p { margin: 0; }
+.site-footer .credit { margin-top: 0.3rem; font-size: 0.7rem; }
 
 /* ---------- 手机 ---------- */
 @media (max-width: 640px) {
