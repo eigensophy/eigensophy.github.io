@@ -18,14 +18,15 @@
   <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css">
-  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <!-- ?v= 带上构建时间，样式改动发布后浏览器不会继续用缓存的旧文件 -->
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% include mathjax.html %}
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="{{ '/' | relative_url }}">
-        <img class="logo" src="{{ '/assets/images/logo.png' | relative_url }}" alt="" width="128" height="128">
+        <img class="logo" src="{{ '/assets/images/logo.png' | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="40" height="40">
         <span class="brand-text">
           <span class="brand-title">{{ site.title }}</span>
           <span class="brand-sub">{{ site.subtitle }}</span>
