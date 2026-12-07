@@ -13,7 +13,10 @@
   --link: #2f4f74;         /* 靛青链接 */
   --seal: #a8322d;         /* 朱红印章 */
   --measure: 40rem;        /* 正文栏宽 */
-  --font: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", serif;
+  /* 正文用西文无衬线字体，中文落到系统黑体；标题、引文用楷体 */
+  --font: "Lucida Grande", "Trebuchet MS", Arial, Helvetica, "PingFang SC", "Microsoft YaHei", sans-serif;
+  /* 系统楷体优先；系统没有楷体时用已加载的霞鹜文楷兜底 */
+  --font-kai: "Kaiti SC", "STKaiti", "KaiTi", "KaiTi_GB2312", "LXGW WenKai", serif;
   --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
@@ -117,7 +120,7 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* ---------- 文章 ---------- */
 .post-header { margin-bottom: 2rem; }
-.post-title { font-size: 1.9rem; line-height: 1.4; margin: 0 0 0.5rem; letter-spacing: 0.03em; }
+.post-title { font-family: var(--font-kai); font-size: 1.9rem; line-height: 1.4; margin: 0 0 0.5rem; letter-spacing: 0.03em; }
 .post-meta { color: var(--muted); font-size: 0.85rem; margin: 0; }
 
 .tag {
@@ -148,6 +151,7 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   margin: 1.4rem 0; padding: 0.2rem 1.2rem;
   border-left: 3px solid var(--seal); color: var(--ink-soft);
   background: var(--paper-deep);
+  font-family: var(--font-kai);
 }
 .post-content blockquote p { margin: 0.8rem 0; }
 
