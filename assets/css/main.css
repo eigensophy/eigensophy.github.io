@@ -132,6 +132,7 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .tag small { color: var(--muted); }
 .tag-cloud .tag { margin: 0 0.3rem 0.5rem 0; }
 
+.post-content { font-size: 0.89rem; }   /* 正文约 16px（手机约 15px），标题仍按根字号 */
 .post-content > :first-child { margin-top: 0; }
 .post-content p { margin: 0 0 1.2rem; text-align: justify; }
 .post-content h2 {
