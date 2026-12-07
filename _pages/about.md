@@ -22,6 +22,15 @@ avatar: /assets/images/me.jpg
 - 数值计算：Julia、Mathematica、Python
 - 量化金融与机器学习
 
+### 爱好
+
+- 运动：山地骑行（MTB）、跑步
+- 音乐：古典、爵士、摇滚。古典里最喜欢德沃夏克第九交响曲《自新世界》的第四乐章；摇滚里最喜欢 Queen 和草东没有派对
+- 阅读：小说里目前最喜欢《百年孤独》，此外也常读心理学、经济学等方面的书
+- 动漫：这个博客的名字就借自《龙珠》里的修炼室
+- 投资与市场
+
 ### 联系
 
+- 邮箱：lizhe232 [at] mails.ucas.ac.cn（发信时请把 [at] 换成 @）
 - GitHub：[ZheLi2001](https://github.com/ZheLi2001)
